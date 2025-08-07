@@ -13,6 +13,12 @@ ABasePawn::ABasePawn()
 	CollisionCapsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Collision Capsule"));
 	RootComponent = CollisionCapsule;
 
+	BaseMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Base Mesh"));
+	BaseMesh->SetupAttachment(CollisionCapsule);
+	HeadMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Head Mesh"));
+	HeadMesh->SetupAttachment(BaseMesh);
+	ProjectileSpawnPoint = CreateDefaultSubobject<USceneComponent>(TEXT("Projectile Spawn Point"));
+	ProjectileSpawnPoint->SetupAttachment(HeadMesh);
 }
 
 // Called when the game starts or when spawned

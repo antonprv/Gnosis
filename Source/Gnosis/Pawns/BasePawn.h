@@ -29,4 +29,13 @@ public:
 private:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	class UCapsuleComponent* CollisionCapsule {nullptr};
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UStaticMeshComponent* BaseMesh {nullptr};
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UStaticMeshComponent* HeadMesh {nullptr};
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	USceneComponent* ProjectileSpawnPoint {nullptr};
 };
