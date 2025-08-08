@@ -29,19 +29,19 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float CollisionCapsuleRadius {30};
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	class UCapsuleComponent* CollisionCapsule {nullptr};
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	UStaticMeshComponent* BaseMesh {nullptr};
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	UStaticMeshComponent* HeadMesh {nullptr};
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	USceneComponent* ProjectileSpawnPoint {nullptr};
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	class UDecalComponent* DecalShadow {nullptr};
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
