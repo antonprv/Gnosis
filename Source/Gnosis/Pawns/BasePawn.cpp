@@ -8,7 +8,7 @@
 ABasePawn::ABasePawn()
 {
  	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bCanEverTick = false;
 	
 	CollisionCapsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Collision Capsule"));
 	RootComponent = CollisionCapsule;
@@ -18,12 +18,13 @@ ABasePawn::ABasePawn()
 	CollisionCapsule->SetSimulatePhysics(true);
 	CollisionCapsule->BodyInstance.bLockXRotation = true;
 	CollisionCapsule->BodyInstance.bLockYRotation = true;
-	CollisionCapsule->BodyInstance.AngularDamping = 10.f;
-	CollisionCapsule->BodyInstance.LinearDamping = 10.f;
+	CollisionCapsule->BodyInstance.AngularDamping = 1.1f;
+	CollisionCapsule->BodyInstance.LinearDamping = 2.f;
 
 	BaseMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Base Mesh"));
 	BaseMesh->SetupAttachment(CollisionCapsule);
 	BaseMesh->SetReceivesDecals(false);
+	BaseMesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 
 	DecalShadow = CreateDefaultSubobject<UDecalComponent>(TEXT("Decal Shadow"));
 	DecalShadow->SetupAttachment(BaseMesh);
@@ -33,44 +34,8 @@ ABasePawn::ABasePawn()
 	HeadMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Head Mesh"));
 	HeadMesh->SetupAttachment(BaseMesh);
 	HeadMesh->SetReceivesDecals(false);
+	HeadMesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 
 	ProjectileSpawnPoint = CreateDefaultSubobject<USceneComponent>(TEXT("Projectile Spawn Point"));
 	ProjectileSpawnPoint->SetupAttachment(HeadMesh);
 }
-
-// Called when the game starts or when spawned
-void ABasePawn::BeginPlay()
-{
-	Super::BeginPlay();
-	
-}
-
-// Called every frame
-void ABasePawn::Tick(float DeltaTime)
-{
-	Super::Tick(DeltaTime);
-
-	UpdateDecalPosition();
-}
-
-void ABasePawn::UpdateDecalPosition()
-{
-	FVector TraceStart = GetActorLocation();
-	FVector TraceEnd = TraceStart - FVector(0, 0, 1000.f);
-	FHitResult HitResult;
-
-	if (GetWorld())
-	{
-		if (GetWorld()->LineTraceSingleByChannel(
-			HitResult,
-			TraceStart,
-			TraceEnd,
-			ECC_Visibility
-		))
-		{
-			FVector NewLocation = HitResult.Location + FVector(0.f, 0.f, -CollisionCapsule->GetScaledCapsuleHalfHeight());
-			DecalShadow->SetWorldLocation(NewLocation);
-		}
-	}
-}
-

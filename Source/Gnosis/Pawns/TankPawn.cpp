@@ -24,10 +24,9 @@ void ATankPawn::BeginPlay()
 
 	CollisionCapsule->SetCanEverAffectNavigation(false);
 	CollisionCapsule->SetWalkableSlopeOverride(FWalkableSlopeOverride(EWalkableSlopeBehavior::WalkableSlope_Increase, 45.f));
-	CollisionCapsule->BodyInstance.bLockXRotation = true;
-	CollisionCapsule->BodyInstance.bLockYRotation = true;
-	CollisionCapsule->BodyInstance.AngularDamping = 2.f;
 
+	BaseMesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	HeadMesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 }
 
 void ATankPawn::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -78,9 +77,11 @@ void ATankPawn::MoveTank(const FInputActionInstance& Instance)
 	{
 		float MoveValue = Instance.GetValue().Get<float>();
 
-		FVector Movement = GetActorForwardVector() * MoveValue * MoveSpeed * GetWorld()->GetDeltaSeconds();
-
-		AddActorWorldOffset(Movement, true);
+		if (FMath::Abs(MoveValue) > KINDA_SMALL_NUMBER)
+		{
+			FVector ForceDirection = GetActorForwardVector() * MoveValue * MoveForce;
+			CollisionCapsule->AddForce(ForceDirection, NAME_None, true);
+		}
 	}
 }
 
@@ -90,10 +91,8 @@ void ATankPawn::RotateTank(const FInputActionInstance& Instance)
 	{
 		float RotateValue = Instance.GetValue().Get<float>();
 
-		// Create the rotation amount for this frame
 		FRotator Rotation(0.f, RotateValue * TurnSpeed * GetWorld()->GetDeltaSeconds(), 0.f);
 
-		// Apply the rotation locally
 		AddActorLocalRotation(Rotation, false);
 	}
 }

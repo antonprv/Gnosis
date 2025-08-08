@@ -16,14 +16,8 @@ public:
 	// Sets default values for this pawn's properties
 	ABasePawn();
 
-protected:
-	// Called when the game starts or when spawned
-	virtual void BeginPlay() override;
 
 public:	
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float CollisionCapsuleRadius {30};
 
@@ -39,14 +33,12 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	USceneComponent* ProjectileSpawnPoint {nullptr};
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Fake shadows")
 	class UDecalComponent* DecalShadow {nullptr};
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fake shadows")
 	float DecalProjectionDistance {100.f};
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fake shadows")
 	float DecalTraceDistance {1000.f};
-
-	void UpdateDecalPosition();
 };
