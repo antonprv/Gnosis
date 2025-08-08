@@ -14,6 +14,12 @@ ABasePawn::ABasePawn()
 	CollisionCapsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Collision Capsule"));
 	RootComponent = CollisionCapsule;
 	CollisionCapsule->SetCapsuleRadius(CollisionCapsuleRadius);
+	CollisionCapsule->SetCollisionResponseToAllChannels(ECR_Block);
+	CollisionCapsule->SetSimulatePhysics(true);
+	CollisionCapsule->BodyInstance.bLockXRotation = true;
+	CollisionCapsule->BodyInstance.bLockYRotation = true;
+	CollisionCapsule->BodyInstance.AngularDamping = 10.f;
+	CollisionCapsule->BodyInstance.LinearDamping = 10.f;
 
 	BaseMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Base Mesh"));
 	BaseMesh->SetupAttachment(CollisionCapsule);
