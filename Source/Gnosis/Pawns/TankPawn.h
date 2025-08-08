@@ -9,6 +9,8 @@
 /**
  * 
  */
+struct FInputActionInstance;
+
 UCLASS()
 class GNOSIS_API ATankPawn : public ABasePawn
 {
@@ -17,23 +19,34 @@ class GNOSIS_API ATankPawn : public ABasePawn
 public:
 	ATankPawn();
 
+protected:
+	virtual void BeginPlay();
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason);
+
+public:
+
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
-	UInputMappingContext* InputMappingContext {nullptr};
+	class UInputMappingContext* InputMappingContext {nullptr};
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
-	UInputAction* FireAction {nullptr};
+	class UInputAction* FireAction {nullptr};
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
-	UInputAction* LookAction{ nullptr };
+	class UInputAction* LookAction{ nullptr };
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
-	UInputAction* MoveAction{ nullptr };
+	class UInputAction* MoveAction{ nullptr };
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
-	UInputAction* RotateAction{ nullptr };
+	class UInputAction* RotateAction{ nullptr };
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	float MoveSpeed { 600.f };
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	float TurnSpeed { 100.f };
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	class USpringArmComponent* SpringArm {nullptr};

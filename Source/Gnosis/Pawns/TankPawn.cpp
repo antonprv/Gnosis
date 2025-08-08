@@ -18,6 +18,36 @@ ATankPawn::ATankPawn()
 	TankCamera->SetupAttachment(SpringArm);
 }
 
+void ATankPawn::BeginPlay()
+{
+	Super::BeginPlay();
+
+	CollisionCapsule->SetCanEverAffectNavigation(false);
+	CollisionCapsule->SetWalkableSlopeOverride(FWalkableSlopeOverride(EWalkableSlopeBehavior::WalkableSlope_Increase, 45.f));
+	CollisionCapsule->BodyInstance.bLockXRotation = true;
+	CollisionCapsule->BodyInstance.bLockYRotation = true;
+	CollisionCapsule->BodyInstance.AngularDamping = 2.f;
+
+}
+
+void ATankPawn::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
+	{
+		if (UEnhancedInputLocalPlayerSubsystem* Subsystem =
+			ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(
+				PlayerController->GetLocalPlayer()))
+		{
+			if (InputMappingContext)
+			{
+				Subsystem->RemoveMappingContext(InputMappingContext);
+			}
+		}
+	}
+
+	Super::EndPlay(EndPlayReason);
+}
+
 // Called to bind functionality to input
 void ATankPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
@@ -44,10 +74,28 @@ void ATankPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 
 void ATankPawn::MoveTank(const FInputActionInstance& Instance)
 {
+	if (Instance.GetValue().GetValueType() == EInputActionValueType::Axis1D && GetWorld())
+	{
+		float MoveValue = Instance.GetValue().Get<float>();
+
+		FVector Movement = GetActorForwardVector() * MoveValue * MoveSpeed * GetWorld()->GetDeltaSeconds();
+
+		AddActorWorldOffset(Movement, true);
+	}
 }
 
 void ATankPawn::RotateTank(const FInputActionInstance& Instance)
 {
+	if (Instance.GetValue().GetValueType() == EInputActionValueType::Axis1D && GetWorld())
+	{
+		float RotateValue = Instance.GetValue().Get<float>();
+
+		// Create the rotation amount for this frame
+		FRotator Rotation(0.f, RotateValue * TurnSpeed * GetWorld()->GetDeltaSeconds(), 0.f);
+
+		// Apply the rotation locally
+		AddActorLocalRotation(Rotation, false);
+	}
 }
 
 void ATankPawn::Fire(const FInputActionInstance& Instance)
