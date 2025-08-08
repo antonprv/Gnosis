@@ -46,10 +46,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
 	float MoveSpeed { 600.f };
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
-	float TurnSpeed { 100.f };
+	float TurnSpeed { 125.0f };
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-	float MoveForce { 20000.0f };
+	float MoveForce { 3000.0f };
 
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
