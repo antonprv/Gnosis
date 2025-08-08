@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Pawn.h"
+#include "Components/CapsuleComponent.h"
 #include "BasePawn.generated.h"
 
 UCLASS()
@@ -22,9 +23,6 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-
-	// Called to bind functionality to input
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float CollisionCapsuleRadius {30};
@@ -46,8 +44,7 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float DecalProjectionDistance {100.f};
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float DecalZOffset {10.f};
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float DecalTraceDistance {1000.f};
 

@@ -13,5 +13,8 @@ UCLASS()
 class GNOSIS_API ATurretPawn : public ABasePawn
 {
 	GENERATED_BODY()
+
+public:
+	ATurretPawn();
 	
 };

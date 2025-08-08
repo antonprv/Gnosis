@@ -3,3 +3,7 @@
 
 #include "TurretPawn.h"
 
+ATurretPawn::ATurretPawn()
+{
+	CollisionCapsule->SetSimulatePhysics(false);
+}

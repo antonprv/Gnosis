@@ -26,7 +26,7 @@ void UGnosisGameInstance::SetLowScalability()
 			Settings->ScalabilityQuality.AntiAliasingQuality = 0;
 			Settings->ScalabilityQuality.EffectsQuality = 0;
 			Settings->ScalabilityQuality.PostProcessQuality = 1;
-			Settings->ScalabilityQuality.ShadowQuality = 2;
+			Settings->ScalabilityQuality.ShadowQuality = 0;
 			Settings->ScalabilityQuality.TextureQuality = 0;
 			Settings->ScalabilityQuality.ViewDistanceQuality = 0;
 

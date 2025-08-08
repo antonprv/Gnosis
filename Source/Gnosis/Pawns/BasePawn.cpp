@@ -2,7 +2,6 @@
 
 
 #include "BasePawn.h"
-#include "Components/CapsuleComponent.h"
 #include "Components/DecalComponent.h"
 
 // Sets default values
@@ -14,6 +13,7 @@ ABasePawn::ABasePawn()
 	CollisionCapsule = CreateDefaultSubobject<UCapsuleComponent>(TEXT("Collision Capsule"));
 	RootComponent = CollisionCapsule;
 	CollisionCapsule->SetCapsuleRadius(CollisionCapsuleRadius);
+	CollisionCapsule->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 	CollisionCapsule->SetCollisionResponseToAllChannels(ECR_Block);
 	CollisionCapsule->SetSimulatePhysics(true);
 	CollisionCapsule->BodyInstance.bLockXRotation = true;
@@ -53,13 +53,6 @@ void ABasePawn::Tick(float DeltaTime)
 	UpdateDecalPosition();
 }
 
-// Called to bind functionality to input
-void ABasePawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
-{
-	Super::SetupPlayerInputComponent(PlayerInputComponent);
-
-}
-
 void ABasePawn::UpdateDecalPosition()
 {
 	FVector TraceStart = GetActorLocation();
@@ -75,7 +68,7 @@ void ABasePawn::UpdateDecalPosition()
 			ECC_Visibility
 		))
 		{
-			FVector NewLocation = HitResult.Location + FVector(0.f, 0.f, DecalZOffset);
+			FVector NewLocation = HitResult.Location + FVector(0.f, 0.f, -CollisionCapsule->GetScaledCapsuleHalfHeight());
 			DecalShadow->SetWorldLocation(NewLocation);
 		}
 	}
