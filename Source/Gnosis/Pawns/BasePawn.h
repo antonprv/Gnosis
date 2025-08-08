@@ -26,17 +26,30 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float CollisionCapsuleRadius {30};
 
-private:
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	class UCapsuleComponent* CollisionCapsule {nullptr};
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UStaticMeshComponent* BaseMesh {nullptr};
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UStaticMeshComponent* HeadMesh {nullptr};
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	USceneComponent* ProjectileSpawnPoint {nullptr};
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	class UDecalComponent* DecalShadow {nullptr};
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DecalProjectionDistance {100.f};
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DecalZOffset {10.f};
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DecalTraceDistance {1000.f};
+
+	void UpdateDecalPosition();
 };
