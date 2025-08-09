@@ -9,6 +9,8 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 
+#include "GnosisUtils.h"
+
 
 ATankPawn::ATankPawn()
 {
@@ -21,6 +23,8 @@ ATankPawn::ATankPawn()
 void ATankPawn::BeginPlay()
 {
 	Super::BeginPlay();
+
+	TankController = DEBUG_CAST_LOG(APlayerController, GetController());
 
 	CollisionCapsule->SetCanEverAffectNavigation(false);
 	CollisionCapsule->SetWalkableSlopeOverride(FWalkableSlopeOverride(EWalkableSlopeBehavior::WalkableSlope_Increase, 45.f));

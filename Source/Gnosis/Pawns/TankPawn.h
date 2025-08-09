@@ -67,4 +67,6 @@ private:
 	void RotateTank(const FInputActionInstance& Instance);
 	void Fire(const FInputActionInstance& Instance);
 	void Look(const FInputActionInstance& Instance);
+
+	APlayerController* TankController {nullptr};
 };
