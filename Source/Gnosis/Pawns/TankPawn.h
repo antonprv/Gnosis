@@ -3,7 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
+
+#include "Engine/EngineTypes.h" 
+
 #include "BasePawn.h"
+
 #include "TankPawn.generated.h"
 
 /**
@@ -20,8 +24,8 @@ public:
 	ATankPawn();
 
 protected:
-	virtual void BeginPlay();
-	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason);
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 public:
 
@@ -43,9 +47,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	class UInputAction* RotateAction{ nullptr };
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
 	float MoveSpeed { 600.f };
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
 	float TurnSpeed { 125.0f };
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")

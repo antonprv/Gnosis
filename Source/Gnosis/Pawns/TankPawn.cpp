@@ -91,9 +91,10 @@ void ATankPawn::RotateTank(const FInputActionInstance& Instance)
 	{
 		float RotateValue = Instance.GetValue().Get<float>();
 
-		FRotator Rotation(0.f, RotateValue * TurnSpeed * GetWorld()->GetDeltaSeconds(), 0.f);
+		FRotator Rotation {FRotator::ZeroRotator};
+		Rotation.Yaw = RotateValue * TurnSpeed * GetWorld()->GetDeltaSeconds();
 
-		AddActorLocalRotation(Rotation, false);
+		AddActorLocalRotation(Rotation, true);
 	}
 }
 
