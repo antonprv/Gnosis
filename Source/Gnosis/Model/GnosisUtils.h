@@ -28,7 +28,6 @@ T* DebugCastWithLog(UObject* Obj)
     {
         UE_LOG(LogTemp, Error, TEXT("DebugCast failed: Object '%s' is not of type %s"),
             *Obj->GetName(), *ExpectedTypeName);
-        checkNoEntry(); // Force crash in Debug/Dev builds
     }
     return Result;
 #endif

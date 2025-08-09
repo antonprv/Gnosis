@@ -3,3 +3,71 @@
 
 #include "Controller/GnosisPlayerController.h"
 
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "InputAction.h"
+#include "InputMappingContext.h"
+
+
+void AGnosisPlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+
+	if (ULocalPlayer* LP = GetLocalPlayer())
+		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = LP->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
+			Subsystem->AddMappingContext(InputMappingContext, 0);
+}
+
+void AGnosisPlayerController::SetupInputComponent()
+{
+	Super::SetupInputComponent();
+
+	if (UEnhancedInputComponent* Input = Cast<UEnhancedInputComponent>(InputComponent))
+	{
+		Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AGnosisPlayerController::MoveTank);
+		Input->BindAction(RotateAction, ETriggerEvent::Triggered, this, &AGnosisPlayerController::RotateTank);
+		Input->BindAction(LookAction, ETriggerEvent::Triggered, this, &AGnosisPlayerController::Look);
+		Input->BindAction(FireAction, ETriggerEvent::Started, this, &AGnosisPlayerController::Fire);
+	}
+
+}
+
+
+void AGnosisPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (UEnhancedInputLocalPlayerSubsystem* Subsystem =
+		ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer()))
+	{
+		if (InputMappingContext)
+		{
+			Subsystem->RemoveMappingContext(InputMappingContext);
+		}
+	}
+
+	Super::EndPlay(EndPlayReason);
+}
+
+
+void AGnosisPlayerController::MoveTank(const FInputActionInstance& Instance)
+{
+	if (Instance.GetValue().GetValueType() == EInputActionValueType::Axis1D && GetWorld())
+	{
+		OnPlayerMove.Broadcast(Instance.GetValue().Get<float>());
+	}
+}
+
+void AGnosisPlayerController::RotateTank(const FInputActionInstance& Instance)
+{
+	if (Instance.GetValue().GetValueType() == EInputActionValueType::Axis1D && GetWorld())
+	{
+		OnPlayerRotate.Broadcast(Instance.GetValue().Get<float>());
+	}
+}
+
+void AGnosisPlayerController::Fire(const FInputActionInstance& Instance)
+{
+}
+
+void AGnosisPlayerController::Look(const FInputActionInstance& Instance)
+{
+}
