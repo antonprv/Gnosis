@@ -9,7 +9,7 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 
-#include "GnosisUtils.h"
+#include "Gnosis\Model\GnosisUtils.h"
 
 
 ATankPawn::ATankPawn()
