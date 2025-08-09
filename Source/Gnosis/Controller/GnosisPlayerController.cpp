@@ -8,6 +8,10 @@
 #include "InputAction.h"
 #include "InputMappingContext.h"
 
+#if !UE_BUILD_SHIPPING
+#include "DrawDebugHelpers.h"
+#endif
+
 
 void AGnosisPlayerController::BeginPlay()
 {
@@ -53,6 +57,7 @@ void AGnosisPlayerController::MoveTank(const FInputActionInstance& Instance)
 	if (Instance.GetValue().GetValueType() == EInputActionValueType::Axis1D && GetWorld())
 	{
 		OnPlayerMove.Broadcast(Instance.GetValue().Get<float>());
+		UE_LOG(LogTemp, Log, TEXT("Move value: %f"), Instance.GetValue().Get<float>())
 	}
 }
 
@@ -70,4 +75,40 @@ void AGnosisPlayerController::Fire(const FInputActionInstance& Instance)
 
 void AGnosisPlayerController::Look(const FInputActionInstance& Instance)
 {
+	switch (LookControl)
+	{
+	case ELookControlType::ControlMesh:
+		LookControlMesh();
+		break;
+	case ELookControlType::ControlCamera:
+		break;
+	default:
+		break;
+	}
+}
+
+void AGnosisPlayerController::LookControlMesh()
+{
+	FHitResult HitResult {};
+	GetHitResultUnderCursor(ECC_Visibility, false, HitResult);
+
+	OnPlayerLookControlMesh.Broadcast(HitResult.Location);
+
+#if !UE_BUILD_SHIPPING
+	if (bShouldDrawDebugHitSphere)
+	{
+		DebugLookControlMesh(HitResult.Location);
+	}
+#endif
+}
+
+void AGnosisPlayerController::DebugLookControlMesh(const FVector & TraceLocation) const
+{
+	DrawDebugSphere(
+		GetWorld(),
+		TraceLocation,
+		30.f,
+		16,
+		FColor::Emerald
+	);
 }

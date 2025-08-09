@@ -16,6 +16,8 @@ public:
 	// Sets default values for this pawn's properties
 	ABasePawn();
 
+protected:
+	void RotateHeadMesh(FVector& TargetLocationWorldSpace);
 
 public:	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
@@ -41,4 +43,7 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fake shadows")
 	float DecalTraceDistance {1000.f};
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Head rotation interp speed")
+	float InterpSpeed {2.f};
 };

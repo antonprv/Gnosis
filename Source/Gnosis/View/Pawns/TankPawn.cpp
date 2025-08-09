@@ -8,6 +8,7 @@
 #include "Controller/GnosisPlayerController.h"
 
 #include "Kismet/GameplayStatics.h"
+#include "Math/UnrealMathUtility.h"
 
 #include "Model\GnosisUtils.h"
 
@@ -20,6 +21,7 @@ ATankPawn::ATankPawn()
 	TankCamera->SetupAttachment(SpringArm);
 }
 
+
 void ATankPawn::BeginPlay()
 {
 	Super::BeginPlay();
@@ -29,6 +31,7 @@ void ATankPawn::BeginPlay()
 	{
 		TankController->OnPlayerMove.AddDynamic(this, &ATankPawn::MovePawn);
 		TankController->OnPlayerRotate.AddDynamic(this, &ATankPawn::RotatePawn);
+		TankController->OnPlayerLookControlMesh.AddDynamic(this, &ATankPawn::RotateHead);
 	}
 
 	CollisionCapsule->SetCanEverAffectNavigation(false);
@@ -38,12 +41,14 @@ void ATankPawn::BeginPlay()
 	HeadMesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 }
 
+
 void ATankPawn::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	if (TankController)
 	{
 		TankController->OnPlayerMove.RemoveDynamic(this, &ATankPawn::MovePawn);
 		TankController->OnPlayerRotate.RemoveDynamic(this, &ATankPawn::RotatePawn);
+		TankController->OnPlayerLookControlMesh.RemoveDynamic(this, &ATankPawn::RotateHead);
 	}
 
 	Super::EndPlay(EndPlayReason);
@@ -52,12 +57,13 @@ void ATankPawn::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 void ATankPawn::MovePawn(float MoveValue)
 {
-	if (MoveValue > KINDA_SMALL_NUMBER)
+	if (FMath::Abs(MoveValue) > KINDA_SMALL_NUMBER)
 	{
 		FVector Force = GetActorForwardVector() * MoveValue * MoveForce;
 		CollisionCapsule->AddForce(Force, NAME_None, true);
 	}
 }
+
 
 void ATankPawn::RotatePawn(float RotateValue)
 {
@@ -67,3 +73,8 @@ void ATankPawn::RotatePawn(float RotateValue)
 	AddActorLocalRotation(Rotation, true);
 }
 
+
+void ATankPawn::RotateHead(FVector LoookLocation)
+{
+	RotateHeadMesh(LoookLocation);
+}

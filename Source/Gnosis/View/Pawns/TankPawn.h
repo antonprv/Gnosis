@@ -28,7 +28,7 @@ protected:
 public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-	float TurnSpeed { 125.0f };
+	float TurnSpeed { 2.0f };
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
 	float MoveForce { 3000.0f };
@@ -44,6 +44,8 @@ private:
 	void MovePawn(float MoveValue);
 	UFUNCTION()
 	void RotatePawn(float RotateValue);
+	UFUNCTION()
+	void RotateHead(FVector LoookLocation);
 
 	class AGnosisPlayerController* TankController {nullptr};
 };

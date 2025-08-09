@@ -9,8 +9,18 @@
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerMove, float, MoveValue);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerRotate, float, RotateValue);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerLookControlMesh, FVector, LookValue);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerLookControlCamera, FVector, LookValue);
 
 struct FInputActionInstance;
+
+UENUM(Blueprintable)
+enum class ELookControlType : uint8
+{
+	ControlMesh UMETA(DisplayName = "Look action controls mesh"),
+	ControlCamera UMETA(DisplayName = "Look action controls camera")
+};
+
 UCLASS()
 class GNOSIS_API AGnosisPlayerController : public APlayerController
 {
@@ -39,8 +49,16 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	class UInputAction* RotateAction{ nullptr };
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	ELookControlType LookControl { ELookControlType::ControlMesh };
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Input Debug")
+	bool bShouldDrawDebugHitSphere {false};
+
 	FOnPlayerMove OnPlayerMove;
 	FOnPlayerRotate OnPlayerRotate;
+	FOnPlayerLookControlMesh OnPlayerLookControlMesh;
+	FOnPlayerLookControlCamera OnPlayerLookControlCamera;
 
 private:
 	void MoveTank(const FInputActionInstance& Instance);
@@ -48,4 +66,6 @@ private:
 	void Fire(const FInputActionInstance& Instance);
 	void Look(const FInputActionInstance& Instance);
 	
+	void LookControlMesh();
+	void DebugLookControlMesh(const FVector& TraceLocation) const;
 };

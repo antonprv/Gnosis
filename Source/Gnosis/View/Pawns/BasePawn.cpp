@@ -39,3 +39,10 @@ ABasePawn::ABasePawn()
 	ProjectileSpawnPoint = CreateDefaultSubobject<USceneComponent>(TEXT("Projectile Spawn Point"));
 	ProjectileSpawnPoint->SetupAttachment(HeadMesh);
 }
+
+void ABasePawn::RotateHeadMesh(FVector& TargetLocationWorldSpace)
+{
+	FVector LookAtRotation = TargetLocationWorldSpace - GetActorLocation();
+
+	HeadMesh->SetWorldRotation(FRotator(0.f, LookAtRotation.Rotation().Yaw, 0.f));
+}
