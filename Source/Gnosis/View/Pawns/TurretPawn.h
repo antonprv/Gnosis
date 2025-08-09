@@ -17,4 +17,18 @@ class GNOSIS_API ATurretPawn : public ABasePawn
 public:
 	ATurretPawn();
 	
+	virtual void Tick(float DeltaSeconds) override;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Turret rotation")
+	float RotationSpeed {2.f};
+
+protected:
+	virtual void BeginPlay() override;
+
+private:
+	UPROPERTY()
+	class ATankPawn* TankPawn {nullptr};
+
+	void RotateHead();
+	void TracePlayerPawn();
 };
