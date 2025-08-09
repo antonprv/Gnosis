@@ -6,7 +6,7 @@
 
 #include "Engine/GameInstance.h"
 
-#include "Gnosis/View/Graphics/Interfaces/DisplayScaler.h"
+#include "View/Graphics/Interfaces/DisplayScaler.h"
 
 #include "GnosisGameInstance.generated.h"
 

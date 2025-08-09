@@ -3,7 +3,7 @@
 
 #include "GnosisGameModeBase.h"
 
-#include "Gnosis/View/Graphics/Interfaces/DisplayScaler.h"
+#include "View/Graphics/Interfaces/DisplayScaler.h"
 
 
 AGnosisGameModeBase::AGnosisGameModeBase()
