@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 
 #include "BasePawn.h"
+#include "Model/TankDefaultParams.h"
 
 #include "TankPawn.generated.h"
 
@@ -28,11 +29,10 @@ protected:
 public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-	float TurnSpeed { 2.0f };
+	float TurnSpeed { TankDefaultParams::DEFAULT_TurnSpeed };
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
-	float MoveForce { 3000.0f };
-
+	float MoveForce { TankDefaultParams::DEFAULT_MoveForce };
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	class USpringArmComponent* SpringArm {nullptr};
@@ -46,6 +46,9 @@ private:
 	void RotatePawn(float RotateValue);
 	UFUNCTION()
 	void RotateHead(FVector LoookLocation);
+
+	float LinearDamp{ TankDefaultParams::DEFAULT_LinearDamp };
+	float AngularDamp{ TankDefaultParams::DEFAULT_AngularDanp };
 
 	class AGnosisPlayerController* TankController {nullptr};
 };

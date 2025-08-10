@@ -4,6 +4,8 @@
 #include "TurretPawn.h"
 #include "TankPawn.h"
 
+#include "Model/GnosisUtils.h"
+
 #if !UE_BUILD_SHIPPING
 #include "DrawDebugHelpers.h"
 #endif
@@ -22,12 +24,7 @@ void ATurretPawn::BeginPlay()
 
 	if (GetWorld() && GetWorld()->GetFirstPlayerController()->GetPawn()->IsA(ATankPawn::StaticClass()))
 	{
-		TankPawn = Cast<ATankPawn>(GetWorld()->GetFirstPlayerController()->GetPawn());
-
-		if (TankPawn)
-		{
-			UE_LOG(LogTemp, Display, TEXT("TURRET: FOUND TANK PAWN"));
-		}
+		TankPawn = DEBUG_CAST_LOG(ATankPawn, GetWorld()->GetFirstPlayerController()->GetPawn());
 	}
 }
 
@@ -37,7 +34,6 @@ void ATurretPawn::Tick(float DeltaSeconds)
 
 	if (!TankPawn)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("TURRET: TANK PAWN IS NULL"));
 		return;
 	}
 

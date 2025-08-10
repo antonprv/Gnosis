@@ -19,6 +19,9 @@ ATankPawn::ATankPawn()
 	SpringArm->SetupAttachment(BaseMesh);
 	TankCamera=CreateDefaultSubobject<UCameraComponent>(TEXT("Tank Camera"));
 	TankCamera->SetupAttachment(SpringArm);
+
+	CollisionCapsule->BodyInstance.LinearDamping = LinearDamp;
+	CollisionCapsule->BodyInstance.AngularDamping = AngularDamp;
 }
 
 
