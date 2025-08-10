@@ -14,7 +14,6 @@
 # Do not ignore source, config, blueprints, and plugins dirs.
 !Source/**
 !Config/**
-!Plugins/**
 !Content/Blueprints/**
 !Content/Art/UI/**
 
