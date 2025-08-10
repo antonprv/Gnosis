@@ -8,11 +8,11 @@
  * This is a collection of default tank parameters for quick and easy edit in-code.
  * This will affect all tanks across all levels.
  */
-class GNOSIS_API TankDefaultParams
+class GNOSIS_API FTankDefaultParams
 {
 public:
-	TankDefaultParams();
-	~TankDefaultParams();
+	FTankDefaultParams();
+	~FTankDefaultParams();
 
 	static const float DEFAULT_TurnSpeed;
 	static const float DEFAULT_MoveForce;
