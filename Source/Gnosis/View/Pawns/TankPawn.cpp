@@ -10,7 +10,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Math/UnrealMathUtility.h"
 
-#include "Model\GnosisUtils.h"
+#include "Model/Utilities/GnosisUtils.h"
 
 
 ATankPawn::ATankPawn()

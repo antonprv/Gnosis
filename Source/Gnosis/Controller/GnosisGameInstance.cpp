@@ -2,7 +2,7 @@
 
 
 #include "GnosisGameInstance.h"
-#include "Model/GraphicsSettings.h"
+#include "Model/Settings/GraphicsSettings.h"
 
 
 void UGnosisGameInstance::OnStart()

@@ -1,7 +1,7 @@
 // Created by Anton Piruev in 2025. Any commercial use of derivative work is strictly prohibited.
 
 
-#include "Controller/GnosisPlayerController.h"
+#include "GnosisPlayerController.h"
 
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"

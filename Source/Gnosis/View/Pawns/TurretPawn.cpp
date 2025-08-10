@@ -4,7 +4,7 @@
 #include "TurretPawn.h"
 #include "TankPawn.h"
 
-#include "Model/GnosisUtils.h"
+#include "Model/Utilities/GnosisUtils.h"
 
 #if !UE_BUILD_SHIPPING
 #include "DrawDebugHelpers.h"
