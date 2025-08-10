@@ -4,9 +4,13 @@
 #include "TurretPawn.h"
 #include "TankPawn.h"
 
+#if !UE_BUILD_SHIPPING
+#include "DrawDebugHelpers.h"
+#endif
+
 ATurretPawn::ATurretPawn()
 {
-	PrimaryActorTick.bStartWithTickEnabled = true;
+	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
 
 	CollisionCapsule->SetSimulatePhysics(false);
@@ -14,15 +18,28 @@ ATurretPawn::ATurretPawn()
 
 void ATurretPawn::BeginPlay()
 {
+	Super::BeginPlay();
+
 	if (GetWorld() && GetWorld()->GetFirstPlayerController()->GetPawn()->IsA(ATankPawn::StaticClass()))
 	{
 		TankPawn = Cast<ATankPawn>(GetWorld()->GetFirstPlayerController()->GetPawn());
+
+		if (TankPawn)
+		{
+			UE_LOG(LogTemp, Display, TEXT("TURRET: FOUND TANK PAWN"));
+		}
 	}
 }
 
 void ATurretPawn::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+
+	if (!TankPawn)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("TURRET: TANK PAWN IS NULL"));
+		return;
+	}
 
 	TracePlayerPawn();
 }
@@ -31,11 +48,22 @@ void ATurretPawn::TracePlayerPawn()
 {
 	FHitResult HitResult {};
 
+	FCollisionQueryParams  Params;
+	Params.AddIgnoredActor(this);
+
 	GetWorld()->LineTraceSingleByChannel(
 		HitResult,
 		GetActorLocation(),
 		TankPawn->GetActorLocation(),
-		ECC_Visibility);
+		ECC_Visibility,
+		Params);
+
+#if !UE_BUILD_SHIPPING
+	if (bIsDebugTraceEnabled)
+	{
+		DebugTrace();
+	}
+#endif
 
 	if (HitResult.GetActor() == TankPawn)
 	{
@@ -43,13 +71,23 @@ void ATurretPawn::TracePlayerPawn()
 	}
 }
 
+
 void ATurretPawn::RotateHead()
 {
 	FRotator Rotation = FMath::RInterpTo(
-		GetActorRotation(),
+		HeadMesh->GetComponentRotation(),
 		(TankPawn->GetActorLocation() - GetActorLocation()).Rotation(),
 		GetWorld()->GetDeltaSeconds(),
 		RotationSpeed);
 
 	HeadMesh->SetWorldRotation(Rotation);
+}
+
+void ATurretPawn::DebugTrace()
+{
+	DrawDebugLine(
+		GetWorld(),
+		HeadMesh->GetComponentLocation(),
+		TankPawn->GetActorLocation(),
+		FColor::Emerald);
 }

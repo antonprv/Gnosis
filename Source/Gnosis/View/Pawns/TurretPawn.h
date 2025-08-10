@@ -22,6 +22,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Turret rotation")
 	float RotationSpeed {2.f};
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
+	bool bIsDebugTraceEnabled {false};
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -31,4 +34,6 @@ private:
 
 	void RotateHead();
 	void TracePlayerPawn();
+
+	void DebugTrace();
 };

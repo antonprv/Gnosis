@@ -57,7 +57,6 @@ void AGnosisPlayerController::MoveTank(const FInputActionInstance& Instance)
 	if (Instance.GetValue().GetValueType() == EInputActionValueType::Axis1D && GetWorld())
 	{
 		OnPlayerMove.Broadcast(Instance.GetValue().Get<float>());
-		UE_LOG(LogTemp, Log, TEXT("Move value: %f"), Instance.GetValue().Get<float>())
 	}
 }
 
