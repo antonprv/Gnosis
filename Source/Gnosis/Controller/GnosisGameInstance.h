@@ -28,7 +28,4 @@ protected:
 private:
 	int32 DefaultScaling {100};
 	bool bDefaultTSR {false};
-
-	static void SetLowScalability();
-	static void SetMaxFPS(int32 MaxFPS);
 };
