@@ -5,6 +5,7 @@
 #include "TankPawn.h"
 
 #include "Model/Utilities/GnosisUtils.h"
+#include "Model/PawnParameters/TurretDefaultParams.h"
 
 #if !UE_BUILD_SHIPPING
 #include "DrawDebugHelpers.h"
@@ -16,6 +17,8 @@ ATurretPawn::ATurretPawn()
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
 
 	CollisionCapsule->SetSimulatePhysics(false);
+	
+	RotationSpeed = FTurretDefaultParams::DEFAULT_RotationSpeed;
 }
 
 void ATurretPawn::BeginPlay()

@@ -4,7 +4,6 @@
 
 #include "CoreMinimal.h"
 #include "BasePawn.h"
-#include "Model/PawnParameters/TurretDefaultParams.h"
 #include "TurretPawn.generated.h"
 
 /**
@@ -21,7 +20,7 @@ public:
 	virtual void Tick(float DeltaSeconds) override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Turret rotation")
-	float RotationSpeed {FTurretDefaultParams::DEFAULT_RotationSpeed};
+	float RotationSpeed;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
 	bool bIsDebugTraceEnabled {false};
