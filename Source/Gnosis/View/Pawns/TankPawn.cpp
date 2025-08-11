@@ -10,7 +10,6 @@
 #include "Kismet/GameplayStatics.h"
 #include "Math/UnrealMathUtility.h"
 
-#include "Model/PawnParameters/TankDefaultParams.h"
 #include "Model/Utilities/GnosisUtils.h"
 
 
@@ -21,12 +20,8 @@ ATankPawn::ATankPawn()
 	TankCamera=CreateDefaultSubobject<UCameraComponent>(TEXT("Tank Camera"));
 	TankCamera->SetupAttachment(SpringArm);
 
-	CollisionCapsule->BodyInstance.LinearDamping = FTankDefaultParams::DEFAULT_LinearDamp;
-	CollisionCapsule->BodyInstance.AngularDamping = FTankDefaultParams::DEFAULT_AngularDanp;
-
-	TurnSpeed = FTankDefaultParams::DEFAULT_TurnSpeed;
-	MoveForce = FTankDefaultParams::DEFAULT_MoveForce;
-
+	CollisionCapsule->BodyInstance.LinearDamping = LinearDamp;
+	CollisionCapsule->BodyInstance.AngularDamping = AngularDamp;
 }
 
 
