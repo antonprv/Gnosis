@@ -20,7 +20,7 @@ void ATurretDiscoveryTriggerActor::OnPlayerEnterTrigger(AActor* OverlappedActor,
 {
 	if (OtherActor && OtherActor->GetClass()->ImplementsInterface(UPlayablePawn::StaticClass()))
 	{
-		OnPlayerTransition.Broadcast(EPlayerTransition::InsideTrigger);
+		OnPlayerEnter.Broadcast();
 		UE_LOG(LogTemp, Display, TEXT("Player pawn detected: IN"));
 	}
 }
@@ -29,7 +29,7 @@ void ATurretDiscoveryTriggerActor::OnPlayerExitTrigger(AActor* OverlappedActor, 
 {
 	if (OtherActor && OtherActor->GetClass()->ImplementsInterface(UPlayablePawn::StaticClass()))
 	{
-		OnPlayerTransition.Broadcast(EPlayerTransition::OutsideTrigger);
+		OnPlayerExit.Broadcast();
 		UE_LOG(LogTemp, Display, TEXT("Player pawn detected: OUT"));
 	}
 }

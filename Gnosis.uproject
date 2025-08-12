@@ -177,14 +177,6 @@
 			"Enabled": true
 		},
 		{
-			"Name": "OodleNetwork",
-			"Enabled": false
-		},
-		{
-			"Name": "TextureFormatOodle",
-			"Enabled": false
-		},
-		{
 			"Name": "CLionSourceCodeAccess",
 			"Enabled": false
 		},

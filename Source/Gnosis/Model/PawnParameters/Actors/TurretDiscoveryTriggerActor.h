@@ -16,7 +16,8 @@ enum class EPlayerTransition : uint8
 	OutsideTrigger
 };
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerTransition, EPlayerTransition, PlayerTransition);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerEnter);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerExit);
 
 UCLASS()
 class GNOSIS_API ATurretDiscoveryTriggerActor : public ATriggerBox
@@ -28,7 +29,8 @@ protected:
 	virtual void EndPlay(EEndPlayReason::Type EndPlayReason) override;
 
 public:
-	FOnPlayerTransition OnPlayerTransition;
+	FOnPlayerEnter OnPlayerEnter;
+	FOnPlayerExit OnPlayerExit;
 
 private:
 	UFUNCTION()

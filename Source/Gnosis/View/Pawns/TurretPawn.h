@@ -39,7 +39,11 @@ private:
 
 	UPROPERTY()
 	TArray<AActor*> FoundTriggerActors {};
-	void HandleOnPlayerTransition(EPlayerTransition TransitionType);
+
+	UFUNCTION()
+	void HandleOnPlayerEnter();
+	UFUNCTION()
+	void HandleOnPlayerExit();
 
 	void RotateHead();
 	void TracePlayerPawn();

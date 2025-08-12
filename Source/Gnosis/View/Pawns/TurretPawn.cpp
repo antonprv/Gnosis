@@ -38,16 +38,22 @@ void ATurretPawn::BeginPlay()
 			{
 				if (ATurretDiscoveryTriggerActor* TriggerActor = Cast<ATurretDiscoveryTriggerActor>(Actor))
 				{
-					TriggerActor->OnPlayerTransition.AddDynamic(this, &ATurretPawn::HandleOnPlayerTransition);
+					TriggerActor->OnPlayerEnter.AddDynamic(this, &ATurretPawn::HandleOnPlayerEnter);
+					TriggerActor->OnPlayerExit.AddDynamic(this, &ATurretPawn::HandleOnPlayerExit);
 				}
 			}
 		}
 	}
 }
 
-void ATurretPawn::HandleOnPlayerTransition(EPlayerTransition TransitionType)
+void ATurretPawn::HandleOnPlayerEnter()
 {
-	PlayerTransition = TransitionType;
+	PlayerTransition = EPlayerTransition::InsideTrigger;
+}
+
+void ATurretPawn::HandleOnPlayerExit()
+{
+	PlayerTransition = EPlayerTransition::OutsideTrigger;
 }
 
 void ATurretPawn::EndPlay(EEndPlayReason::Type EndPlayReason)
@@ -58,7 +64,8 @@ void ATurretPawn::EndPlay(EEndPlayReason::Type EndPlayReason)
 		{
 			if (ATurretDiscoveryTriggerActor* TriggerActor = Cast<ATurretDiscoveryTriggerActor>(Actor))
 			{
-				TriggerActor->OnPlayerTransition.RemoveDynamic(this, &ATurretPawn::HandleOnPlayerTransition);
+				TriggerActor->OnPlayerEnter.RemoveDynamic(this, &ATurretPawn::HandleOnPlayerEnter);
+				TriggerActor->OnPlayerExit.RemoveDynamic(this, &ATurretPawn::HandleOnPlayerExit);
 			}
 		}
 	}
@@ -79,12 +86,15 @@ void ATurretPawn::Tick(float DeltaSeconds)
 		}
 	}
 
-	if (!TankPawn || PlayerTransition == EPlayerTransition::OutsideTrigger)
+	if (!TankPawn)
 	{
 		return;
 	}
 
-	TracePlayerPawn();
+	if (PlayerTransition == EPlayerTransition::InsideTrigger)
+	{
+		TracePlayerPawn();
+	}
 }
 
 void ATurretPawn::TracePlayerPawn()
@@ -113,6 +123,8 @@ void ATurretPawn::TracePlayerPawn()
 		RotateHead();
 	}
 }
+
+
 
 
 void ATurretPawn::RotateHead()
