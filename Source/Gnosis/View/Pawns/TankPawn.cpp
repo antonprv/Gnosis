@@ -29,14 +29,6 @@ void ATankPawn::BeginPlay()
 {
 	Super::BeginPlay();
 
-	TankController = DEBUG_CAST_LOG(AGnosisPlayerController, GetController());
-	if (TankController)
-	{
-		TankController->OnPlayerMove.AddDynamic(this, &ATankPawn::MovePawn);
-		TankController->OnPlayerRotate.AddDynamic(this, &ATankPawn::RotatePawn);
-		TankController->OnPlayerLookControlMesh.AddDynamic(this, &ATankPawn::RotateHead);
-	}
-
 	CollisionCapsule->SetCanEverAffectNavigation(false);
 	CollisionCapsule->SetWalkableSlopeOverride(FWalkableSlopeOverride(EWalkableSlopeBehavior::WalkableSlope_Increase, 45.f));
 
@@ -44,40 +36,24 @@ void ATankPawn::BeginPlay()
 	HeadMesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 }
 
-
-void ATankPawn::EndPlay(const EEndPlayReason::Type EndPlayReason)
+void ATankPawn::MovePawn(const float& InputValue)
 {
-	if (TankController)
+	if (FMath::Abs(InputValue) > KINDA_SMALL_NUMBER)
 	{
-		TankController->OnPlayerMove.RemoveDynamic(this, &ATankPawn::MovePawn);
-		TankController->OnPlayerRotate.RemoveDynamic(this, &ATankPawn::RotatePawn);
-		TankController->OnPlayerLookControlMesh.RemoveDynamic(this, &ATankPawn::RotateHead);
-	}
-
-	Super::EndPlay(EndPlayReason);
-}
-
-
-void ATankPawn::MovePawn(float MoveValue)
-{
-	if (FMath::Abs(MoveValue) > KINDA_SMALL_NUMBER)
-	{
-		FVector Force = GetActorForwardVector() * MoveValue * MoveForce;
+		FVector Force = GetActorForwardVector() * InputValue * MoveForce;
 		CollisionCapsule->AddForce(Force, NAME_None, true);
 	}
 }
 
-
-void ATankPawn::RotatePawn(float RotateValue)
+void ATankPawn::RotatePawn(const float& InputValue)
 {
-	FRotator Rotation { FRotator::ZeroRotator };
-	Rotation.Yaw = RotateValue * TurnSpeed;
-	
+	FRotator Rotation{ FRotator::ZeroRotator };
+	Rotation.Yaw = InputValue * TurnSpeed;
+
 	AddActorLocalRotation(Rotation, true);
 }
 
-
-void ATankPawn::RotateHead(FVector LoookLocation)
+void ATankPawn::OnMouseRotation(const FVector& InputValue)
 {
-	RotateHeadMesh(LoookLocation);
+	RotateHeadMesh(InputValue);
 }

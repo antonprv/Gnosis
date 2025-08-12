@@ -4,6 +4,8 @@
 #include "TurretPawn.h"
 #include "TankPawn.h"
 
+#include "Kismet/GameplayStatics.h"
+
 #include "Model/Utilities/GnosisUtils.h"
 
 #if !UE_BUILD_SHIPPING
@@ -26,13 +28,58 @@ void ATurretPawn::BeginPlay()
 	{
 		TankPawn = DEBUG_CAST_LOG(ATankPawn, GetWorld()->GetFirstPlayerController()->GetPawn());
 	}
+
+	if (GetWorld())
+	{
+		UGameplayStatics::GetAllActorsOfClass(GetWorld(), ATurretDiscoveryTriggerActor::StaticClass(), FoundTriggerActors);
+		if (FoundTriggerActors.Num()>0)
+		{
+			for (AActor* Actor : FoundTriggerActors)
+			{
+				if (ATurretDiscoveryTriggerActor* TriggerActor = Cast<ATurretDiscoveryTriggerActor>(Actor))
+				{
+					TriggerActor->OnPlayerTransition.AddDynamic(this, &ATurretPawn::HandleOnPlayerTransition);
+				}
+			}
+		}
+	}
 }
+
+void ATurretPawn::HandleOnPlayerTransition(EPlayerTransition TransitionType)
+{
+	PlayerTransition = TransitionType;
+}
+
+void ATurretPawn::EndPlay(EEndPlayReason::Type EndPlayReason)
+{
+	if (FoundTriggerActors.Num() > 0)
+	{
+		for (AActor* Actor : FoundTriggerActors)
+		{
+			if (ATurretDiscoveryTriggerActor* TriggerActor = Cast<ATurretDiscoveryTriggerActor>(Actor))
+			{
+				TriggerActor->OnPlayerTransition.RemoveDynamic(this, &ATurretPawn::HandleOnPlayerTransition);
+			}
+		}
+	}
+
+	Super::EndPlay(EndPlayReason);
+}
+
 
 void ATurretPawn::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
 	if (!TankPawn)
+	{
+		if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+		{
+			TankPawn = Cast<ATankPawn>(PC->GetPawn());
+		}
+	}
+
+	if (!TankPawn || PlayerTransition == EPlayerTransition::OutsideTrigger)
 	{
 		return;
 	}

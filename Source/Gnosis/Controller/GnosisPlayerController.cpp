@@ -20,6 +20,11 @@ void AGnosisPlayerController::BeginPlay()
 	if (ULocalPlayer* LP = GetLocalPlayer())
 		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = LP->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
 			Subsystem->AddMappingContext(InputMappingContext, 0);
+
+	if (GetPawn()->GetClass()->ImplementsInterface(UPlayablePawn::StaticClass()))
+	{
+		PlayablePawn = Cast<IPlayablePawn>(GetPawn());
+	}
 }
 
 void AGnosisPlayerController::SetupInputComponent()
@@ -28,8 +33,8 @@ void AGnosisPlayerController::SetupInputComponent()
 
 	if (UEnhancedInputComponent* Input = Cast<UEnhancedInputComponent>(InputComponent))
 	{
-		Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AGnosisPlayerController::MoveTank);
-		Input->BindAction(RotateAction, ETriggerEvent::Triggered, this, &AGnosisPlayerController::RotateTank);
+		Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AGnosisPlayerController::Move);
+		Input->BindAction(RotateAction, ETriggerEvent::Triggered, this, &AGnosisPlayerController::Rotate);
 		Input->BindAction(LookAction, ETriggerEvent::Triggered, this, &AGnosisPlayerController::Look);
 		Input->BindAction(FireAction, ETriggerEvent::Started, this, &AGnosisPlayerController::Fire);
 	}
@@ -52,19 +57,19 @@ void AGnosisPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 }
 
 
-void AGnosisPlayerController::MoveTank(const FInputActionInstance& Instance)
+void AGnosisPlayerController::Move(const FInputActionInstance& Instance)
 {
 	if (Instance.GetValue().GetValueType() == EInputActionValueType::Axis1D && GetWorld())
 	{
-		OnPlayerMove.Broadcast(Instance.GetValue().Get<float>());
+		PlayablePawn->MovePawn(Instance.GetValue().Get<float>());
 	}
 }
 
-void AGnosisPlayerController::RotateTank(const FInputActionInstance& Instance)
+void AGnosisPlayerController::Rotate(const FInputActionInstance& Instance)
 {
 	if (Instance.GetValue().GetValueType() == EInputActionValueType::Axis1D && GetWorld())
 	{
-		OnPlayerRotate.Broadcast(Instance.GetValue().Get<float>());
+		PlayablePawn->RotatePawn(Instance.GetValue().Get<float>());
 	}
 }
 
@@ -91,7 +96,7 @@ void AGnosisPlayerController::LookControlMesh()
 	FHitResult HitResult {};
 	GetHitResultUnderCursor(ECC_Visibility, false, HitResult);
 
-	OnPlayerLookControlMesh.Broadcast(HitResult.Location);
+	PlayablePawn->OnMouseRotation(HitResult.Location);
 
 #if !UE_BUILD_SHIPPING
 	if (bShouldDrawDebugHitSphere)

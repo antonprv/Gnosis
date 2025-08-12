@@ -17,7 +17,7 @@ public:
 	ABasePawn();
 
 protected:
-	void RotateHeadMesh(FVector& TargetLocationWorldSpace);
+	void RotateHeadMesh(const FVector& TargetLocationWorldSpace);
 
 public:	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)

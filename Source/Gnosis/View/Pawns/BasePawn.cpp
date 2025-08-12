@@ -40,7 +40,7 @@ ABasePawn::ABasePawn()
 	ProjectileSpawnPoint->SetupAttachment(HeadMesh);
 }
 
-void ABasePawn::RotateHeadMesh(FVector& TargetLocationWorldSpace)
+void ABasePawn::RotateHeadMesh(const FVector& TargetLocationWorldSpace)
 {
 	FVector LookAtRotation = TargetLocationWorldSpace - GetActorLocation();
 

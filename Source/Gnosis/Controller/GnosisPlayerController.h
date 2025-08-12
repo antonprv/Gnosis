@@ -5,12 +5,8 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
 #include "Delegates/DelegateCombinations.h"
+#include "Interfaces/PlayablePawn.h"
 #include "GnosisPlayerController.generated.h"
-
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerMove, float, MoveValue);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerRotate, float, RotateValue);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerLookControlMesh, FVector, LookValue);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerLookControlCamera, FVector, LookValue);
 
 struct FInputActionInstance;
 
@@ -55,17 +51,14 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Input Debug")
 	bool bShouldDrawDebugHitSphere {false};
 
-	FOnPlayerMove OnPlayerMove;
-	FOnPlayerRotate OnPlayerRotate;
-	FOnPlayerLookControlMesh OnPlayerLookControlMesh;
-	FOnPlayerLookControlCamera OnPlayerLookControlCamera;
-
 private:
-	void MoveTank(const FInputActionInstance& Instance);
-	void RotateTank(const FInputActionInstance& Instance);
+	void Move(const FInputActionInstance& Instance);
+	void Rotate(const FInputActionInstance& Instance);
 	void Fire(const FInputActionInstance& Instance);
 	void Look(const FInputActionInstance& Instance);
 	
 	void LookControlMesh();
 	void DebugLookControlMesh(const FVector& TraceLocation) const;
+
+	IPlayablePawn* PlayablePawn {nullptr};
 };

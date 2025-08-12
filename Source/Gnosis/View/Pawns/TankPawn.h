@@ -6,16 +6,15 @@
 
 #include "BasePawn.h"
 #include "Model/PawnParameters/TankDefaultParams.h"
+#include "Controller/Interfaces/PlayablePawn.h"
 
 #include "TankPawn.generated.h"
 
 /**
  * 
  */
-
-
 UCLASS()
-class GNOSIS_API ATankPawn : public ABasePawn
+class GNOSIS_API ATankPawn : public ABasePawn, public IPlayablePawn
 {
 	GENERATED_BODY()
 
@@ -24,7 +23,6 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
-	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 public:
 	
@@ -40,15 +38,10 @@ public:
 	class UCameraComponent* TankCamera {nullptr};
 
 private:
-	UFUNCTION()
-	void MovePawn(float MoveValue);
-	UFUNCTION()
-	void RotatePawn(float RotateValue);
-	UFUNCTION()
-	void RotateHead(FVector LoookLocation);
+	virtual void MovePawn(const float& InputValue) override;
+	virtual void RotatePawn(const float& InputValue) override;
+	virtual void OnMouseRotation(const FVector& InputValue) override;
 
 	float LinearDamp{ FTankDefaultParams::DEFAULT_LinearDamp };
 	float AngularDamp{ FTankDefaultParams::DEFAULT_AngularDanp };
-
-	class AGnosisPlayerController* TankController {nullptr};
 };

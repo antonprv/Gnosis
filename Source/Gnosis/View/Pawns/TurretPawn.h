@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "BasePawn.h"
 #include "Model/PawnParameters/TurretDefaultParams.h"
+#include "Model/PawnParameters/Actors/TurretDiscoveryTriggerActor.h"
 #include "TurretPawn.generated.h"
 
 /**
@@ -28,13 +29,19 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void EndPlay(EEndPlayReason::Type EndPlayReason) override;
 
 private:
 	UPROPERTY()
 	class ATankPawn* TankPawn {nullptr};
+	UPROPERTY()
+	EPlayerTransition PlayerTransition { EPlayerTransition::OutsideTrigger };
+
+	UPROPERTY()
+	TArray<AActor*> FoundTriggerActors {};
+	void HandleOnPlayerTransition(EPlayerTransition TransitionType);
 
 	void RotateHead();
 	void TracePlayerPawn();
-
 	void DebugTrace();
 };
