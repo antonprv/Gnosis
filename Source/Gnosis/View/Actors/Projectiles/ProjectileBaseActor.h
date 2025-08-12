@@ -19,7 +19,6 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-public:	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	class UStaticMeshComponent* ProjectileMesh {nullptr};
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
