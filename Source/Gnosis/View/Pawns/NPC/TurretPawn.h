@@ -4,8 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "View/Pawns/BasePawn.h"
-#include "Model/PawnParameters/TurretDefaultParams.h"
 #include "Model/PawnParameters/Actors/TurretDiscoveryTriggerActor.h"
+#include "TimerManager.h"
 #include "TurretPawn.generated.h"
 
 /**
@@ -22,7 +22,19 @@ public:
 	virtual void Tick(float DeltaSeconds) override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Turret rotation")
-	float RotationSpeed {FTurretDefaultParams::DEFAULT_RotationSpeed};
+	float RotationSpeed;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Turret Fire",
+		meta = (Tooltip = "If there is this many degrees difference between turret rotation and player rotation, start firing"))
+	float FireTolerance;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Turret Fire",
+		meta = (Tooltip = "How many seconds go betweeb firig shots"))
+	float FireRateSeconds;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Turret Fire",
+		meta = (Tooltip = "How many sesonds pass before the first shot"))
+	float FireDelaySeconds;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Debug")
 	bool bIsDebugTraceEnabled {false};
@@ -48,4 +60,8 @@ private:
 	void RotateHead();
 	void TracePlayerPawn();
 	void DebugTrace();
+
+	bool bCanFireAtPlayer;
+	FTimerHandle FireAtPlayerHandle;
+	void FireAtPlayer();
 };

@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 
 #include "View/Pawns/BasePawn.h"
-#include "Model/PawnParameters/TankDefaultParams.h"
+#include "Model/PawnParameters/Playable/TankDefaultParams.h"
 #include "Controller/Interfaces/PlayablePawn.h"
 
 #include "TankPawn.generated.h"

@@ -3,7 +3,7 @@
 
 #include "TurretPawn.h"
 #include "View/Pawns/Playable/TankPawn.h"
-
+#include "Model/PawnParameters/NPC/TurretDefaultParams.h"
 #include "Kismet/GameplayStatics.h"
 
 #include "Model/Utilities/GnosisUtils.h"
@@ -18,29 +18,31 @@ ATurretPawn::ATurretPawn()
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
 
 	CollisionCapsule->SetSimulatePhysics(false);
+
+	RotationSpeed = FTurretDefaultParams::DEFAULT_RotationSpeed;
+	FireTolerance = FTurretDefaultParams::DEFAULT_FireTolerance;
+	FireRateSeconds = FTurretDefaultParams::DEFAULT_FireRateSeconds;
+	FireDelaySeconds = FTurretDefaultParams::DEFAULT_FireDelaySeconds;
 }
 
 void ATurretPawn::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (GetWorld() && GetWorld()->GetFirstPlayerController()->GetPawn()->IsA(ATankPawn::StaticClass()))
+	if (GetWorld()->GetFirstPlayerController()->GetPawn()->IsA(ATankPawn::StaticClass()))
 	{
 		TankPawn = DEBUG_CAST_LOG(ATankPawn, GetWorld()->GetFirstPlayerController()->GetPawn());
 	}
 
-	if (GetWorld())
+	UGameplayStatics::GetAllActorsOfClass(GetWorld(), ATurretDiscoveryTriggerActor::StaticClass(), FoundTriggerActors);
+	if (FoundTriggerActors.Num() > 0)
 	{
-		UGameplayStatics::GetAllActorsOfClass(GetWorld(), ATurretDiscoveryTriggerActor::StaticClass(), FoundTriggerActors);
-		if (FoundTriggerActors.Num()>0)
+		for (AActor* Actor : FoundTriggerActors)
 		{
-			for (AActor* Actor : FoundTriggerActors)
+			if (ATurretDiscoveryTriggerActor* TriggerActor = Cast<ATurretDiscoveryTriggerActor>(Actor))
 			{
-				if (ATurretDiscoveryTriggerActor* TriggerActor = Cast<ATurretDiscoveryTriggerActor>(Actor))
-				{
-					TriggerActor->OnPlayerEnter.AddDynamic(this, &ATurretPawn::HandleOnPlayerEnter);
-					TriggerActor->OnPlayerExit.AddDynamic(this, &ATurretPawn::HandleOnPlayerExit);
-				}
+				TriggerActor->OnPlayerEnter.AddDynamic(this, &ATurretPawn::HandleOnPlayerEnter);
+				TriggerActor->OnPlayerExit.AddDynamic(this, &ATurretPawn::HandleOnPlayerExit);
 			}
 		}
 	}
@@ -94,6 +96,7 @@ void ATurretPawn::Tick(float DeltaSeconds)
 	if (PlayerTransition == EPlayerTransition::InsideTrigger)
 	{
 		TracePlayerPawn();
+		FireAtPlayer();
 	}
 }
 
@@ -120,16 +123,24 @@ void ATurretPawn::TracePlayerPawn()
 
 	if (HitResult.GetActor() == TankPawn)
 	{
+		bCanFireAtPlayer = true;
 		RotateHead();
+	}
+	else if(HitResult.GetActor() != TankPawn)
+	{
+		bCanFireAtPlayer = false;
 	}
 }
 
 
 void ATurretPawn::RotateHead()
 {
+
+	FRotator TargetRotation = (TankPawn->GetActorLocation() - GetActorLocation()).Rotation();
+
 	FRotator Rotation = FMath::RInterpTo(
 		HeadMesh->GetComponentRotation(),
-		(TankPawn->GetActorLocation() - GetActorLocation()).Rotation(),
+		TargetRotation,
 		GetWorld()->GetDeltaSeconds(),
 		RotationSpeed);
 
@@ -143,4 +154,36 @@ void ATurretPawn::DebugTrace()
 		HeadMesh->GetComponentLocation(),
 		TankPawn->GetActorLocation(),
 		FColor::Emerald);
+}
+
+void ATurretPawn::FireAtPlayer()
+{
+	FRotator TargetRotation = (TankPawn->GetActorLocation() - GetActorLocation()).Rotation();
+
+	const float YawDiff = FMath::Abs(FRotator::NormalizeAxis(
+		HeadMesh->GetComponentRotation().Yaw - TargetRotation.Yaw));
+
+	const bool bIsFacingPlayer = YawDiff <= FireTolerance;
+
+	if (bIsFacingPlayer && bCanFireAtPlayer)
+	{
+		if (!GetWorldTimerManager().IsTimerActive(FireAtPlayerHandle) || !FireAtPlayerHandle.IsValid())
+		{
+			GetWorldTimerManager().SetTimer(
+				FireAtPlayerHandle,
+				this,
+				&ATurretPawn::SpawnProjectile,
+				FireRateSeconds,
+				true,
+				FireDelaySeconds);
+		}
+	}
+	else if (!bIsFacingPlayer || !bCanFireAtPlayer)
+	{
+		if (GetWorldTimerManager().IsTimerActive(FireAtPlayerHandle))
+		{
+			GetWorldTimerManager().ClearTimer(FireAtPlayerHandle);
+			FireAtPlayerHandle.Invalidate();
+		}
+	}
 }

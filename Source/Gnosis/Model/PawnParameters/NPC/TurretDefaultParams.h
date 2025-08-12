@@ -14,4 +14,7 @@ public:
 	~FTurretDefaultParams();
 
 	static float DEFAULT_RotationSpeed;
+	static float DEFAULT_FireTolerance;
+	static float DEFAULT_FireRateSeconds;
+	static float DEFAULT_FireDelaySeconds;
 };

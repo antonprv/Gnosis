@@ -69,6 +69,6 @@ void ABasePawn::DebugSpawnProjectile()
 			16,
 			FColor::Blue,
 			false,
-			3.f);
+			1.f);
 	}
 }
