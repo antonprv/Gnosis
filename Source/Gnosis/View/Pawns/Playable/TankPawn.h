@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 
-#include "BasePawn.h"
+#include "View/Pawns/BasePawn.h"
 #include "Model/PawnParameters/TankDefaultParams.h"
 #include "Controller/Interfaces/PlayablePawn.h"
 
@@ -41,6 +41,7 @@ private:
 	virtual void MovePawn(const float& InputValue) override;
 	virtual void RotatePawn(const float& InputValue) override;
 	virtual void OnMouseRotation(const FVector& InputValue) override;
+	virtual void Fire(const bool& bIsFiring) override;
 
 	float LinearDamp{ FTankDefaultParams::DEFAULT_LinearDamp };
 	float AngularDamp{ FTankDefaultParams::DEFAULT_AngularDanp };

@@ -46,3 +46,29 @@ void ABasePawn::RotateHeadMesh(const FVector& TargetLocationWorldSpace)
 
 	HeadMesh->SetWorldRotation(FRotator(0.f, LookAtRotation.Rotation().Yaw, 0.f));
 }
+
+
+void ABasePawn::SpawnProjectile()
+{
+#if !UE_BUILD_SHIPPING
+	if (bIsProjectileDebugEnabled)
+	{
+		DebugSpawnProjectile();
+	}
+#endif
+}
+
+void ABasePawn::DebugSpawnProjectile()
+{
+	if (GetWorld())
+	{
+		DrawDebugSphere(
+			GetWorld(),
+			ProjectileSpawnPoint->GetComponentLocation(),
+			16.f,
+			16,
+			FColor::Blue,
+			false,
+			3.f);
+	}
+}

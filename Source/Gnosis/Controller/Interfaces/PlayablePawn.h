@@ -25,4 +25,5 @@ public:
 	virtual void MovePawn(const float& InputValue) = 0;
 	virtual void RotatePawn(const float& InputValue) = 0;
 	virtual void OnMouseRotation(const FVector& InputValue) = 0; 
+	virtual void Fire(const bool& bIsFiring) = 0;
 };

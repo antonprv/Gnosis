@@ -57,3 +57,11 @@ void ATankPawn::OnMouseRotation(const FVector& InputValue)
 {
 	RotateHeadMesh(InputValue);
 }
+
+void ATankPawn::Fire(const bool& bIsFiring)
+{
+	if (bIsFiring)
+	{
+		SpawnProjectile();
+	}
+}

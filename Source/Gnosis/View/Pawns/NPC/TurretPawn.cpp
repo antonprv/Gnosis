@@ -2,7 +2,7 @@
 
 
 #include "TurretPawn.h"
-#include "TankPawn.h"
+#include "View/Pawns/Playable/TankPawn.h"
 
 #include "Kismet/GameplayStatics.h"
 
@@ -123,8 +123,6 @@ void ATurretPawn::TracePlayerPawn()
 		RotateHead();
 	}
 }
-
-
 
 
 void ATurretPawn::RotateHead()

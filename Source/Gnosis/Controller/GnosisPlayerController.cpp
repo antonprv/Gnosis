@@ -75,6 +75,10 @@ void AGnosisPlayerController::Rotate(const FInputActionInstance& Instance)
 
 void AGnosisPlayerController::Fire(const FInputActionInstance& Instance)
 {
+	if (Instance.GetValue().GetValueType() == EInputActionValueType::Boolean && GetWorld())
+	{
+		PlayablePawn->Fire(Instance.GetValue().Get<bool>());
+	}
 }
 
 void AGnosisPlayerController::Look(const FInputActionInstance& Instance)

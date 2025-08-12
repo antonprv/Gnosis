@@ -17,7 +17,12 @@ public:
 	ABasePawn();
 
 protected:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool bIsProjectileDebugEnabled {false};
+
 	void RotateHeadMesh(const FVector& TargetLocationWorldSpace);
+	void SpawnProjectile();
+	void DebugSpawnProjectile();
 
 public:	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)

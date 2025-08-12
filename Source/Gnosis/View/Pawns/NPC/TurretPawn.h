@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "BasePawn.h"
+#include "View/Pawns/BasePawn.h"
 #include "Model/PawnParameters/TurretDefaultParams.h"
 #include "Model/PawnParameters/Actors/TurretDiscoveryTriggerActor.h"
 #include "TurretPawn.generated.h"
