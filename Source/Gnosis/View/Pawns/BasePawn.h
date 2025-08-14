@@ -25,19 +25,19 @@ protected:
 	void DebugSpawnProjectile();
 
 public:	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Base components params")
 	float CollisionCapsuleRadius {30};
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Base components")
 	class UCapsuleComponent* CollisionCapsule {nullptr};
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Base components")
 	UStaticMeshComponent* BaseMesh {nullptr};
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Base components")
 	UStaticMeshComponent* HeadMesh {nullptr};
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Base components")
 	USceneComponent* ProjectileSpawnPoint {nullptr};
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Fake shadows")
@@ -51,4 +51,10 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Head rotation interp speed")
 	float InterpSpeed {2.f};
+
+	//UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spawning projectiles")
+	//TSubclassOf<class AProjectileBaseActor> ProjectileActor {nullptr};
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spawning projectiles")
+	class AProjectileBaseActor* ProjectileActor { nullptr };
 };
