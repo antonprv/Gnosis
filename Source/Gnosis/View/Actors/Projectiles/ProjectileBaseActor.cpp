@@ -48,7 +48,9 @@ void AProjectileBaseActor::ActivateProjectile(const FVector& ActivationLocation,
 	SetActorRotation(ActivationRotation);
 
 	CollisionBox->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-	CollisionBox->SetCollisionResponseToAllChannels(ECR_Block);
+	CollisionBox->SetCollisionResponseToAllChannels(ECR_Ignore);
+	CollisionBox->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
+	CollisionBox->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
 	CollisionBox->SetSimulatePhysics(true);
 	
 	ProjectileMesh->SetVisibility(true);

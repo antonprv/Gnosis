@@ -3,6 +3,7 @@
 
 #include "SpawnProjectileComponent.h"
 #include "View/Actors/Projectiles/ProjectileBaseActor.h"
+#include "Model/PawnParameters/Actors/TurretDiscoveryTriggerActor.h"
 #include "Model/ProjectileParameters/ProjectileDefaultPrams.h"
 
 // Sets default values for this component's properties
