@@ -3,6 +3,7 @@
 
 #include "SpawnProjectileComponent.h"
 #include "View/Actors/Projectiles/ProjectileBaseActor.h"
+#include "Model/ProjectileParameters/ProjectileDefaultPrams.h"
 
 // Sets default values for this component's properties
 USpawnProjectileComponent::USpawnProjectileComponent()
@@ -10,8 +11,9 @@ USpawnProjectileComponent::USpawnProjectileComponent()
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = false;
+	PrimaryComponentTick.bStartWithTickEnabled = false;
 
-	// ...
+	PoolSize = FProjectileDefaultPrams::DEFAULT_PoolSize;
 }
 
 // Called when the game starts
@@ -36,7 +38,10 @@ void USpawnProjectileComponent::InitializeProjectilePool()
 		AProjectileBaseActor* PooledProjectile = GetWorld()->SpawnActor<AProjectileBaseActor>(
 			ProjectileTemplate, FVector::ZeroVector, FRotator::ZeroRotator);
 
-		ProjectilePool.Add(PooledProjectile);
+		if (PooledProjectile)
+		{
+			ProjectilePool.Add(PooledProjectile);
+		}
 	}
 }
 
@@ -45,30 +50,45 @@ AProjectileBaseActor* USpawnProjectileComponent::GetFromProjectilePool()
 {
 	for (AProjectileBaseActor* Projectile : ProjectilePool)
 	{
-		if (!Projectile->GetIsProjectileActive())
+		if (Projectile && !Projectile->GetIsProjectileActive())
 		{
 			return Projectile;
 		}
 	}
-	return nullptr;
+	
+	ResetProjectilePool();
+
+	for (AProjectileBaseActor* Projectile : ProjectilePool)
+	{
+		if (Projectile && !Projectile->GetIsProjectileActive())
+		{
+			return Projectile;
+		}
+	}
+
+	return nullptr; //if this returns, there is clearly a mistake
 }
 
 void USpawnProjectileComponent::ResetProjectilePool()
 {
 	for (AProjectileBaseActor* Projectile : ProjectilePool)
 	{
-		Projectile->DeactivateProjectile();
+		if (Projectile)
+		{
+			Projectile->DeactivateProjectile();
+		}
 	}
 }
 
 // NEVER call this outside of EndPlay or similar function
 void USpawnProjectileComponent::ClearProjectilePool()
 {
-	for (AProjectileBaseActor* Projectile : ProjectilePool)
+	for (AProjectileBaseActor*& Projectile : ProjectilePool)
 	{
 		if (Projectile)
 		{
 			Projectile->Destroy();
+			Projectile = nullptr;
 		}
 	}
 	ProjectilePool.Empty();

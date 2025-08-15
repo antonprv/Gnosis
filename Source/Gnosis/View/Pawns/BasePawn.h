@@ -52,9 +52,6 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Head rotation interp speed")
 	float InterpSpeed {2.f};
 
-	//UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spawning projectiles")
-	//TSubclassOf<class AProjectileBaseActor> ProjectileActor {nullptr};
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spawning projectiles")
-	class AProjectileBaseActor* ProjectileActor { nullptr };
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Projectiles")
+	class USpawnProjectileComponent* ProjectilePoolSpawner {nullptr};
 };

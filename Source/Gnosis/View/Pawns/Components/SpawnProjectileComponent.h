@@ -18,7 +18,7 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pool parameters", 
 		meta = (Tooltip="How many projectiles does actor have in its' pool"))
-	int PoolSize {5};
+	int PoolSize;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Pool parameters",
 		meta = (Tooltip = "Which projectile to spawn, must inheret from AProjectileBaseActor"))
@@ -37,5 +37,6 @@ protected:
 	void ResetProjectilePool();
 	void ClearProjectilePool();
 
+	UPROPERTY()
 	TArray<class AProjectileBaseActor*> ProjectilePool;
 };

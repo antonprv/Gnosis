@@ -39,10 +39,7 @@ void AProjectileBaseActor::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 void AProjectileBaseActor::HandleOnBeginOverlap(AActor* OverlappedActor, AActor* OtherActor)
 {
-	if (OtherActor)
-	{
-		DeactivateProjectile();
-	}
+	DeactivateProjectile();
 }
 
 void AProjectileBaseActor::ActivateProjectile(const FVector& ActivationLocation, const FRotator& ActivationRotation)
@@ -61,9 +58,9 @@ void AProjectileBaseActor::ActivateProjectile(const FVector& ActivationLocation,
 
 void AProjectileBaseActor::DeactivateProjectile()
 {
+	CollisionBox->SetSimulatePhysics(false);
 	CollisionBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	CollisionBox->SetCollisionResponseToAllChannels(ECR_Ignore);
-	CollisionBox->SetSimulatePhysics(false);
 
 	ProjectileMesh->SetVisibility(false);
 

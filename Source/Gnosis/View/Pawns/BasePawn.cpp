@@ -3,6 +3,7 @@
 
 #include "BasePawn.h"
 #include "View/Actors/Projectiles/ProjectileBaseActor.h"
+#include "View/Pawns/Components/SpawnProjectileComponent.h"
 #include "Components/DecalComponent.h"
 
 // Sets default values
@@ -39,6 +40,8 @@ ABasePawn::ABasePawn()
 
 	ProjectileSpawnPoint = CreateDefaultSubobject<USceneComponent>(TEXT("Projectile Spawn Point"));
 	ProjectileSpawnPoint->SetupAttachment(HeadMesh);
+
+	ProjectilePoolSpawner = CreateDefaultSubobject<USpawnProjectileComponent>(TEXT("Projectile Pool Spawner"));
 }
 
 void ABasePawn::RotateHeadMesh(const FVector& TargetLocationWorldSpace)
@@ -51,10 +54,9 @@ void ABasePawn::RotateHeadMesh(const FVector& TargetLocationWorldSpace)
 
 void ABasePawn::SpawnProjectile()
 {	
-	if (ProjectileActor)
+	if (AProjectileBaseActor* Projectile = ProjectilePoolSpawner->GetFromProjectilePool())
 	{
-		GetWorld()->SpawnActor<AProjectileBaseActor>(
-			AProjectileBaseActor::StaticClass(),
+		Projectile->ActivateProjectile(
 			ProjectileSpawnPoint->GetComponentLocation(),
 			ProjectileSpawnPoint->GetComponentRotation());
 	}
