@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "TimerManager.h"
 #include "ProjectileBaseActor.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnHitSomething);
@@ -25,16 +26,33 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
-	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
+	virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
+
+	// Base Elements
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	class UStaticMeshComponent* ProjectileMesh {nullptr};
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	class UBoxComponent* CollisionBox {nullptr};
 
-private:
-	bool bIsProjectileActive;
+	// UProjectileMovementComponent parameters
+	UPROPERTY(VisibleDefaultsOnly, BlueprintReadOnly, Category = "Projectile Movement")
+	class UProjectileMovementComponent* MovementComponent {nullptr};
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Projectile Movement")
+	float InitialSpeed;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Projectile Movement")
+	float MaxSpeed;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Projectile Movement")
+	float MaxRange;
 
-	UFUNCTION()
-	void HandleOnBeginOverlap(AActor* OverlappedActor, AActor* OtherActor);
+	// Projectile lifetime
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Projectile Lifetime")
+	float Lifetime;
+
+private:
+	bool bIsProjectileActive; // tracker boolean
+
+	// Projectile lifetime internals
+	FTimerHandle LifetimeHandle;
+	float TravelledDistance { 0.f };
 };

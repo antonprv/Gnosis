@@ -4,7 +4,7 @@
 #include "SpawnProjectileComponent.h"
 #include "View/Actors/Projectiles/ProjectileBaseActor.h"
 #include "Model/PawnParameters/Actors/TurretDiscoveryTriggerActor.h"
-#include "Model/ProjectileParameters/ProjectileDefaultPrams.h"
+#include "Model/ProjectileParameters/ProjectileDefaultParams.h"
 
 // Sets default values for this component's properties
 USpawnProjectileComponent::USpawnProjectileComponent()
@@ -14,7 +14,7 @@ USpawnProjectileComponent::USpawnProjectileComponent()
 	PrimaryComponentTick.bCanEverTick = false;
 	PrimaryComponentTick.bStartWithTickEnabled = false;
 
-	PoolSize = FProjectileDefaultPrams::DEFAULT_PoolSize;
+	PoolSize = FProjectileDefaultParams::DEFAULT_PoolSize;
 }
 
 // Called when the game starts
@@ -56,20 +56,10 @@ AProjectileBaseActor* USpawnProjectileComponent::GetFromProjectilePool()
 			return Projectile;
 		}
 	}
-	
-	ResetProjectilePool();
-
-	for (AProjectileBaseActor* Projectile : ProjectilePool)
-	{
-		if (Projectile && !Projectile->GetIsProjectileActive())
-		{
-			return Projectile;
-		}
-	}
-
-	return nullptr; //if this returns, there is clearly a mistake
+	return nullptr;
 }
 
+// Only use manually if needed, not during shooting
 void USpawnProjectileComponent::ResetProjectilePool()
 {
 	for (AProjectileBaseActor* Projectile : ProjectilePool)

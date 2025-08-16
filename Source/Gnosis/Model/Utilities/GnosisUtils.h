@@ -37,10 +37,3 @@ T* DebugCastWithLog(UObject* Obj)
 // In non-shipping builds: logs an error and triggers a check if the cast fails.
 // In shipping builds: behaves like a regular Cast<> without logging or crash.
 #define DEBUG_CAST_LOG(Type, Obj) DebugCastWithLog<Type>(Obj)
-
-class GnosisUtils
-{
-public:
-	GnosisUtils();
-	~GnosisUtils();
-};

@@ -7,7 +7,7 @@
 /**
  * 
  */
-class GNOSIS_API FGraphicsSettings
+class FGraphicsSettings
 {
 public:
 	FGraphicsSettings();

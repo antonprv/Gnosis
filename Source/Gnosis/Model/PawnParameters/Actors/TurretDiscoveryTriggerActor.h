@@ -25,16 +25,10 @@ class GNOSIS_API ATurretDiscoveryTriggerActor : public ATriggerBox
 	GENERATED_BODY()
 
 protected:
-	virtual void BeginPlay() override;
-	virtual void EndPlay(EEndPlayReason::Type EndPlayReason) override;
+	virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
+	virtual void NotifyActorEndOverlap(AActor* OtherActor) override;
 
 public:
 	FOnPlayerEnter OnPlayerEnter;
 	FOnPlayerExit OnPlayerExit;
-
-private:
-	UFUNCTION()
-	void OnPlayerEnterTrigger(AActor* OverlappedActor, AActor* OtherActor);
-	UFUNCTION()
-	void OnPlayerExitTrigger(AActor* OverlappedActor, AActor* OtherActor);
 };

@@ -54,7 +54,9 @@ void ABasePawn::RotateHeadMesh(const FVector& TargetLocationWorldSpace)
 
 void ABasePawn::SpawnProjectile()
 {	
-	if (AProjectileBaseActor* Projectile = ProjectilePoolSpawner->GetFromProjectilePool())
+	AProjectileBaseActor* Projectile = ProjectilePoolSpawner->GetFromProjectilePool();
+
+	if (Projectile)
 	{
 		Projectile->ActivateProjectile(
 			ProjectileSpawnPoint->GetComponentLocation(),

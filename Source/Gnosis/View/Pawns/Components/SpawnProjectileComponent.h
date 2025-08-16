@@ -26,6 +26,8 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Pool management")
 	AProjectileBaseActor* GetFromProjectilePool();
+	UFUNCTION(BlueprintCallable, Category = "Pool management")
+	void ResetProjectilePool();
 
 protected:
 	// Called when the game starts
@@ -34,7 +36,6 @@ protected:
 
 	// Pool management
 	void InitializeProjectilePool();
-	void ResetProjectilePool();
 	void ClearProjectilePool();
 
 	UPROPERTY()

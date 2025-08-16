@@ -7,14 +7,10 @@
 /**
  * 
  */
-class GNOSIS_API FTurretDefaultParams
+struct FTurretDefaultParams
 {
-public:
-	FTurretDefaultParams();
-	~FTurretDefaultParams();
-
-	static float DEFAULT_RotationSpeed;
-	static float DEFAULT_FireTolerance;
-	static float DEFAULT_FireRateSeconds;
-	static float DEFAULT_FireDelaySeconds;
+	static constexpr float DEFAULT_RotationSpeed = 5.f;
+	static constexpr float DEFAULT_FireTolerance = 15.f;
+	static constexpr float DEFAULT_FireRateSeconds = 2.f;
+	static constexpr float DEFAULT_FireDelaySeconds = 2.5f;
 };

@@ -4,19 +4,7 @@
 #include "TurretDiscoveryTriggerActor.h"
 #include "Controller/Interfaces/PlayablePawn.h"
 
-void ATurretDiscoveryTriggerActor::BeginPlay()
-{
-	OnActorBeginOverlap.AddDynamic(this, &ATurretDiscoveryTriggerActor::OnPlayerEnterTrigger);
-	OnActorEndOverlap.AddDynamic(this, &ATurretDiscoveryTriggerActor::OnPlayerExitTrigger);
-}
-
-void ATurretDiscoveryTriggerActor::EndPlay(EEndPlayReason::Type EndPlayReason)
-{
-	OnActorBeginOverlap.RemoveDynamic(this, &ATurretDiscoveryTriggerActor::OnPlayerEnterTrigger);
-	OnActorEndOverlap.RemoveDynamic(this, &ATurretDiscoveryTriggerActor::OnPlayerExitTrigger);
-}
-
-void ATurretDiscoveryTriggerActor::OnPlayerEnterTrigger(AActor* OverlappedActor, AActor* OtherActor)
+void ATurretDiscoveryTriggerActor::NotifyActorBeginOverlap(AActor* OtherActor)
 {
 	if (OtherActor && OtherActor->GetClass()->ImplementsInterface(UPlayablePawn::StaticClass()))
 	{
@@ -25,7 +13,7 @@ void ATurretDiscoveryTriggerActor::OnPlayerEnterTrigger(AActor* OverlappedActor,
 	}
 }
 
-void ATurretDiscoveryTriggerActor::OnPlayerExitTrigger(AActor* OverlappedActor, AActor* OtherActor)
+void ATurretDiscoveryTriggerActor::NotifyActorEndOverlap(AActor* OtherActor)
 {
 	if (OtherActor && OtherActor->GetClass()->ImplementsInterface(UPlayablePawn::StaticClass()))
 	{
