@@ -46,23 +46,23 @@ void AProjectileBaseActor::BeginPlay()
 {
 	Super::BeginPlay();
 
-	CollisionBox->OnComponentHit.AddDynamic(this, &AProjectileBaseActor::HandleBoxHit);
 	DeactivateProjectile();
 }
 
 void AProjectileBaseActor::EndPlay(EEndPlayReason::Type EndPlayReason)
-{
-	CollisionBox->OnComponentHit.RemoveDynamic(this, &AProjectileBaseActor::HandleBoxHit);
-	
+{	
 	TargetsCache.Empty();
 
 	Super::EndPlay(EndPlayReason);
 }
 
-void AProjectileBaseActor::HandleBoxHit(
-	UPrimitiveComponent* HitComponent,
-	AActor* OtherActor,
-	UPrimitiveComponent* OtherComp,
+void AProjectileBaseActor::NotifyHit(
+	class UPrimitiveComponent* MyComp,
+	AActor* Other,
+	class UPrimitiveComponent* OtherComp,
+	bool bSelfMoved,
+	FVector HitLocation,
+	FVector HitNormal,
 	FVector NormalImpulse,
 	const FHitResult& Hit)
 {
@@ -92,7 +92,6 @@ void AProjectileBaseActor::HandleBoxHit(
 		TargetsCache[Hit.GetActor()]->TakeDamage();
 	}
 }
-
 
 void AProjectileBaseActor::ActivateProjectile(const FVector& ActivationLocation, const FRotator& ActivationRotation)
 {

@@ -54,11 +54,13 @@ private:
 	float TravelledDistance { 0.f };
 
 	// Deactivate projectile when it is hitting something
-	UFUNCTION()
-	void HandleBoxHit(
-		UPrimitiveComponent* HitComponent,
-		AActor* OtherActor,
-		UPrimitiveComponent* OtherComp,
+	void NotifyHit(
+		class UPrimitiveComponent* MyComp,
+		AActor* Other,
+		class UPrimitiveComponent* OtherComp,
+		bool bSelfMoved,
+		FVector HitLocation,
+		FVector HitNormal,
 		FVector NormalImpulse,
 		const FHitResult& Hit);
 
