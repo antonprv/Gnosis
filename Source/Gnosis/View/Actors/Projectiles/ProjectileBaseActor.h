@@ -7,8 +7,6 @@
 #include "TimerManager.h"
 #include "ProjectileBaseActor.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnHitSomething);
-
 UCLASS()
 class GNOSIS_API AProjectileBaseActor : public AActor
 {
@@ -26,8 +24,7 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
-
-	virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
+	virtual void EndPlay(EEndPlayReason::Type EndPlayReason) override;
 
 	// Base Elements
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
@@ -55,4 +52,15 @@ private:
 	// Projectile lifetime internals
 	FTimerHandle LifetimeHandle;
 	float TravelledDistance { 0.f };
+
+	// Deactivate projectile when it is hitting something
+	UFUNCTION()
+	void HandleBoxHit(
+		UPrimitiveComponent* HitComponent,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		FVector NormalImpulse,
+		const FHitResult& Hit);
+
+	TMap<AActor*, class IDamageTaker*> TargetsCache; 
 };

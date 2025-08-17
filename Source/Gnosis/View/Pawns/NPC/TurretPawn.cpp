@@ -156,6 +156,11 @@ void ATurretPawn::DebugTrace()
 		FColor::Emerald);
 }
 
+void ATurretPawn::TakeDamage()
+{
+	UE_LOG(LogTemp, Display, TEXT("Turret took damage!"))
+}
+
 void ATurretPawn::FireAtPlayer()
 {
 	FRotator TargetRotation = (TankPawn->GetActorLocation() - GetActorLocation()).Rotation();

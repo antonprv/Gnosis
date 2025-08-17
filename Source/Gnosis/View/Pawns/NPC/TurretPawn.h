@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "View/Pawns/BasePawn.h"
 #include "Model/PawnParameters/Actors/TurretDiscoveryTriggerActor.h"
+#include "Model/DamageSystem/Interfaces/DamageTaker.h"
 #include "TimerManager.h"
 #include "TurretPawn.generated.h"
 
@@ -12,7 +13,7 @@
  * 
  */
 UCLASS()
-class GNOSIS_API ATurretPawn : public ABasePawn
+class GNOSIS_API ATurretPawn : public ABasePawn, public IDamageTaker
 {
 	GENERATED_BODY()
 
@@ -60,6 +61,9 @@ private:
 	void RotateHead();
 	void TracePlayerPawn();
 	void DebugTrace();
+
+	UFUNCTION(BlueprintCallable)
+	virtual void TakeDamage() override;
 
 	bool bCanFireAtPlayer;
 	FTimerHandle FireAtPlayerHandle;

@@ -65,3 +65,8 @@ void ATankPawn::Fire(const bool& bIsFiring)
 		SpawnProjectile();
 	}
 }
+
+void ATankPawn::TakeDamage()
+{
+	UE_LOG(LogTemp, Display, TEXT("Tank took damage!"))
+}

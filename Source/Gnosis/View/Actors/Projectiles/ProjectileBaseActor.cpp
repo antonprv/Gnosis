@@ -6,6 +6,8 @@
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Model/ProjectileParameters/ProjectileDefaultParams.h"
+#include "Model/DamageSystem/Interfaces/DamageTaker.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 AProjectileBaseActor::AProjectileBaseActor()
@@ -44,17 +46,53 @@ void AProjectileBaseActor::BeginPlay()
 {
 	Super::BeginPlay();
 
+	CollisionBox->OnComponentHit.AddDynamic(this, &AProjectileBaseActor::HandleBoxHit);
 	DeactivateProjectile();
 }
 
-void AProjectileBaseActor::NotifyActorBeginOverlap(AActor* OtherActor)
+void AProjectileBaseActor::EndPlay(EEndPlayReason::Type EndPlayReason)
+{
+	CollisionBox->OnComponentHit.RemoveDynamic(this, &AProjectileBaseActor::HandleBoxHit);
+	
+	TargetsCache.Empty();
+
+	Super::EndPlay(EndPlayReason);
+}
+
+void AProjectileBaseActor::HandleBoxHit(
+	UPrimitiveComponent* HitComponent,
+	AActor* OtherActor,
+	UPrimitiveComponent* OtherComp,
+	FVector NormalImpulse,
+	const FHitResult& Hit)
 {
 	if (bIsProjectileActive)
 	{
-		UE_LOG(LogTemp, Display, TEXT("Projectile overlapped!"));
 		DeactivateProjectile();
 	}
+
+	if (!Hit.GetActor())
+	{
+		return;
+	}
+
+	UE_LOG(LogTemp, Display, TEXT("Projectile stopped! Hit Actor: %s"),
+		*GetNameSafe(Hit.GetActor()));
+
+	bool bIsCached = TargetsCache.Contains(Hit.GetActor());
+
+	if (Hit.GetActor() && !bIsCached && Hit.GetActor()->GetClass()->ImplementsInterface(UDamageTaker::StaticClass()))
+	{
+		IDamageTaker* DamageTaker = Cast<IDamageTaker>(Hit.GetActor());
+		DamageTaker->TakeDamage();
+		TargetsCache.Add(Hit.GetActor(), DamageTaker);
+	}
+	else if (Hit.GetActor() && bIsCached)
+	{
+		TargetsCache[Hit.GetActor()]->TakeDamage();
+	}
 }
+
 
 void AProjectileBaseActor::ActivateProjectile(const FVector& ActivationLocation, const FRotator& ActivationRotation)
 {
@@ -93,6 +131,7 @@ void AProjectileBaseActor::DeactivateProjectile()
 	{
 		return;
 	}
+
 	bIsProjectileActive = false;
 
 	ProjectileMesh->SetVisibility(false);

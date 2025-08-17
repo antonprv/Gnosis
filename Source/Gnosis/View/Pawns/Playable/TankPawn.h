@@ -7,6 +7,7 @@
 #include "View/Pawns/BasePawn.h"
 #include "Model/PawnParameters/Playable/TankDefaultParams.h"
 #include "Controller/Interfaces/PlayablePawn.h"
+#include "Model/DamageSystem/Interfaces/DamageTaker.h"
 
 #include "TankPawn.generated.h"
 
@@ -14,7 +15,7 @@
  * 
  */
 UCLASS()
-class GNOSIS_API ATankPawn : public ABasePawn, public IPlayablePawn
+class GNOSIS_API ATankPawn : public ABasePawn, public IPlayablePawn, public IDamageTaker
 {
 	GENERATED_BODY()
 
@@ -42,6 +43,9 @@ private:
 	virtual void RotatePawn(const float& InputValue) override;
 	virtual void OnMouseRotation(const FVector& InputValue) override;
 	virtual void Fire(const bool& bIsFiring) override;
+
+	UFUNCTION(BlueprintCallable)
+	virtual void TakeDamage() override;
 
 	float LinearDamp{ FTankDefaultParams::DEFAULT_LinearDamp };
 	float AngularDamp{ FTankDefaultParams::DEFAULT_AngularDanp };
