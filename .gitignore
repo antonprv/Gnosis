@@ -53,3 +53,7 @@ Session.vim
 
 # rider
 */.idea
+
+# ignore cppcheck-specific files and folders
+*.cppcheck
+*-cppcheck-build-dir/*
